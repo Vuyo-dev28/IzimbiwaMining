@@ -1,0 +1,63 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+/* ============================= */
+/* WALL STREET STYLE TICKER     */
+/* ============================= */
+
+.ticker-container {
+    width: 100%;
+    overflow: hidden;
+    background-color: #052e16; /* deep green */
+    border-top: 1px solid #064e3b;
+    border-bottom: 1px solid #064e3b;
+  }
+  
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    white-space: nowrap;
+    animation: ticker-scroll 35s linear infinite;
+  }
+  
+  .ticker-item {
+    display: flex;
+    align-items: center;
+    margin-right: 3rem;
+    font-family: monospace;
+    font-size: 0.875rem;
+    color: #bbf7d0;
+  }
+  
+  .ticker-name {
+    font-weight: bold;
+    color: #4ade80;
+    margin-right: 0.5rem;
+  }
+  
+  .ticker-price {
+    margin-right: 0.5rem;
+  }
+  
+  .ticker-change-positive {
+    color: #22c55e;
+  }
+  
+  .ticker-change-negative {
+    color: #ef4444;
+  }
+  
+  @keyframes ticker-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  
+  /* Pause on hover */
+  .ticker-container:hover .ticker-track {
+    animation-play-state: paused;
+  }
